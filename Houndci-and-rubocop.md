@@ -28,6 +28,7 @@ Sometimes you can auto-correct issues. Option `-a` of rubocop executable. But us
 
 NOTE: keep in mind, that HoundCI only checks lines you've changed in PR. Rubocop running locally will check whole file. Even lines you did not touch at all. So this approach gives some troublesome decision of what to fix :)
 
+NOTE2: update your rules files from the link above periodically, to catch up with new checks from houndci.
 
 
 
