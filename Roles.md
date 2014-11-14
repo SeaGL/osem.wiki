@@ -12,10 +12,13 @@ ACTIONABLES = ['Organizer', 'CfP', 'Info Desk', 'Volunteers Coordinator']
 
 2. Organizer: is set automatically for the creator of the conference
 
-   An organizer of a conference can manage everything and anything related to that particular conference.
-   An organizer can also modify the roles for that conference, eg remove or add organizers.
+   An organizer of a conference can:
+   * **manage everything and anything related to that particular conference**.
+   * **modify the roles for that conference**, eg remove or add organizers.
+   * **create a new conference**
 
 3. CfP: must be added manually by an organizer
+
    A CfP committee member can manage everything about:
      * proposals
      * call for papers
