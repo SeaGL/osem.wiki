@@ -7,9 +7,9 @@ The roles can be actionable or not. The capabilities of each actionable role are
 
 The available roles are:
 
-LABELS = ['Attendee', 'Volunteer', 'Speaker', 'Sponsor', 'Press', 'Keynote Speaker']
+LABELS: Attendee, Volunteer, Speaker, Sponsor, Press, Keynote Speaker
 
-ACTIONABLES = ['Organizer', 'CfP', 'Info Desk', 'Volunteers Coordinator']
+ACTIONABLES: Organizer, CfP, Info Desk, Volunteers Coordinator
 
 And there is also the flag **is_admin** in _users_ table, which will make a user an _Admin_.
 
