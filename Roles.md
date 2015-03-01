@@ -47,5 +47,5 @@ And there is also the flag **is_admin** in _users_ table, which will make a user
      * Vposition
      * Vday
      
-     ( That's the information for volunteering. )
+    ( That's the information for volunteering. )
   
