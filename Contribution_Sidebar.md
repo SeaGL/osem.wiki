@@ -1,2 +1,2 @@
 # Contribution
-  ## [Bootstrap Switch Checkbox](https://github.com/openSUSE/osem/wiki/Bootstrap-Switch-Checkbox)
+  1 [Bootstrap Switch Checkbox](https://github.com/openSUSE/osem/wiki/Bootstrap-Switch-Checkbox)
