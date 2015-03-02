@@ -5,7 +5,8 @@ http://www.bootstrap-switch.org/
 
   With a **= check_box_tag** 
   * you must add the class _switch_checkbox_ and
-  * set as **id** the name of the **attribute** you want to change
+  * set as **model** variable the name of the model (as it will be used in the link, eg. _events_)
+  * set as **attribute** variable the name of the **attribute** you want to change (eg. _is_highlight_)
 
 Eg. the following code produces a switch checkbox for event model and changes the attribute _require_registration_
 
