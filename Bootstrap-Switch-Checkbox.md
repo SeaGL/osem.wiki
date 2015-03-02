@@ -9,11 +9,11 @@ http://www.bootstrap-switch.org/
 
 Eg. the following code produces a switch checkbox for event model and changes the attribute _require_registration_
 
-= check_box_tag @conference.short_title, event.id, event.require_registration, id: 'require_registration',  
-  class: 'switch-checkbox', data : { size: 'small',
-                                     off_color: 'warning',
-                                     on_text: 'Yes',
-                                     off_text: 'No' }
+= check_box_tag @conference.short_title, event.id, event.require_registration, model: 'events', attribute: 'require_registration', class: 'switch-checkbox',
+            data: { size: 'small',
+                    off_color: 'warning',
+                    on_text: 'Yes',
+                    off_text: 'No' }
 
 Which will look like this, when require_registration is true:
 
