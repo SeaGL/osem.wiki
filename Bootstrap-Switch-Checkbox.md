@@ -4,7 +4,7 @@ http://www.bootstrap-switch.org/
   Usage:
 
   Insert a **check_box_tag** and pass:
-  * the class **switch_checkbox**, that is to make the checkbox look like a switch button
+  * the class **switch-checkbox**, that is to make the checkbox look like a switch button
   * the variable **url**, that is the path to which the switch should redirect to when toggled. Do **not** include in the url the new value that is being set (the value is either *true* or *false* and will be set automatically by the state of the switch in the js code in https://github.com/openSUSE/osem/blob/master/app/assets/javascripts/osem-switch.js)
   * the variable **method**, that is the method with which the path is processed)
 
