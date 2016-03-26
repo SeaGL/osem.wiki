@@ -11,7 +11,7 @@ http://www.bootstrap-switch.org/
 Eg. the following code produces a switch checkbox for the model _event_ and changes the attribute _require_registration_
 
 = check_box_tag @conference.short_title, @event.id, @event.require_registration,
-  method: :patch, url: "/admin/conference/#{@conference.short_title}/events/#{@event.id}?event[require_registration]=",
+  method: :patch, url: "/admin/conference/#{@conference.short_title}/program/events/#{@event.id}?event[require_registration]=",
   class: 'switch-checkbox', data: { size: 'small',
                                     off_color: 'warning',
                                     on_text: 'Yes',
