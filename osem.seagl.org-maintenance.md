@@ -12,7 +12,8 @@ Here's how to upgrade [Open Source Event Manager](http://osem.io) on osem.seagl.
     1. Run `/root/backup_mysql_to_owncloud.py`.
     1. Note: prod _code_ should all be committed to source control.
 1. Perform upgrades on prod.
-    1. FIXME: what branch is prod on? Use a separate 
+    1. _FIXME: what branch is prod on?_
+    1. _FIXME: use a special branch just for ready-for-prod code, e.g. `stable`._
     1. `cd ~ubuntu/osem/`
     1. `git pull --ff-only`
     1. `RAILS_ENV=production bundle exec rake assets:precompile`
@@ -25,7 +26,9 @@ Here's how to upgrade the underlying Ubuntu 14.04 LTS operating system of osem.s
 
 1. `sudo sh -c (apt-get update && apt-get -y dist-upgrade && apt-get -y autoremove --purge && reboot)`
 
-## Security audit
+## Useful logfiles
 
-1. Check `/var/log/syslog`
-1. Check 
+1. `/var/log/syslog`
+1. `/var/log/auth.log`
+1. `/var/log/fail2ban.log`
+1. `/var/log/dpkg.log`
