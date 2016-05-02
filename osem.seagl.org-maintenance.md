@@ -10,7 +10,7 @@ Here's how to upgrade [Open Source Event Manager](http://osem.io) on osem.seagl.
     1. _FIXME: likely similar to prod_
 1. Backup prod database.
     1. Run `/root/backup_mysql_to_owncloud.py`.
-    1. Note: prod _code_ should all be committed to source control.
+    1. Note: prod _code_ should all be committed to source control. _FIXME: where/how are prod secrets backed up? What about other files on disk? Is the whole VM snapshotted?_
 1. Perform upgrades on prod.
     1. _FIXME: what branch is prod on?_
     1. _FIXME: use a special branch just for ready-for-prod code, e.g. `stable`._
