@@ -26,12 +26,14 @@ Here's how to upgrade the underlying Ubuntu 14.04 LTS operating system of osem.s
 
 1. `sudo sh -c (apt-get update && apt-get -y dist-upgrade && apt-get -y autoremove --purge && reboot)`
 
-## Useful logfiles
+## Security
 
-1. `/var/log/syslog`
-1. `/var/log/auth.log`
-1. `/var/log/fail2ban.log`
-1. `/var/log/dpkg.log`
+- [x] regular upgrades
+- [ ] separate user accounts
+- [x] fail2ban
+- [x] software firewall
+- [ ] provision with ansible
+- [ ] Let's Encrypt
 
 ## Firewall
 
