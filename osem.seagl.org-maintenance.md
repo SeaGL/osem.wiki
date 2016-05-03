@@ -32,3 +32,7 @@ Here's how to upgrade the underlying Ubuntu 14.04 LTS operating system of osem.s
 1. `/var/log/auth.log`
 1. `/var/log/fail2ban.log`
 1. `/var/log/dpkg.log`
+
+## Firewall
+
+Show firewall with `sudo ufw status`. Add holes like `sudo ufw allow 80`. Close holes like `sudo ufw delete allow 80`.
