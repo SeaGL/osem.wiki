@@ -29,7 +29,7 @@ Here's how to upgrade the underlying Ubuntu 14.04 LTS operating system of osem.s
 ## Security
 
 - [x] regular upgrades
-- [ ] separate user accounts
+- [x] separate user accounts
 - [x] fail2ban
 - [x] software firewall
 - [ ] provision with ansible
