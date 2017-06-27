@@ -11,14 +11,18 @@ Here's how to upgrade [Open Source Event Manager](http://osem.io) on osem.seagl.
 1. Backup prod database.
     1. Run `/root/backup_mysql_to_owncloud.py`.
     1. Note: prod _code_ should all be committed to source control. _FIXME: where/how are prod secrets backed up? What about other files on disk? Is the whole VM snapshotted?_
-1. Perform upgrades on prod.
-    1. _FIXME: what branch is prod on?_
-    1. _FIXME: use a special branch just for ready-for-prod code, e.g. `stable`._
-    1. `cd ~ubuntu/osem/`
-    1. `git pull --ff-only`
-    1. `RAILS_ENV=production bundle exec rake assets:precompile`
-    1. `sudo service apache2 restart`
-    1. `sudo tail -f /var/log/apache2/error.log`
+
+## Deploy to Production
+
+### Setup deployment
+
+Production uses the mina util to manage deployments. mina is provided as a ruby gem. Install it locally on your computer via `gem install mina`
+
+### Deploy current master branch to production
+
+1. From your local computer's checkout of osem, run `mina deploy -v`
+1. ssh to `osem.seagl.org` and run `cd /srv/www/osem/current; RAILS_ENV=production bin/delayed_job start`
+1. `tail -f /var/log/apache2/error.log` for any errors post deploy
 
 ## Server upgrade
 
