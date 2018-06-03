@@ -26,7 +26,7 @@ Production uses the mina util to manage deployments. mina is provided as a ruby 
 
 ## Server upgrade
 
-Here's how to upgrade the underlying Ubuntu 14.04 LTS operating system of osem.seagl.org.
+Here's how to upgrade the underlying Ubuntu 16.04.4 LTS operating system of osem.seagl.org.
 
 1. `sudo sh -c (apt-get update && apt-get -y dist-upgrade && apt-get -y autoremove --purge && reboot)`
 
