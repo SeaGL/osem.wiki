@@ -14,15 +14,36 @@ Here's how to upgrade [Open Source Event Manager](http://osem.io) on osem.seagl.
 
 ## Deploy to Production
 
-### Setup deployment
+### Set up deployment
 
-Production uses the mina util to manage deployments. mina is provided as a ruby gem. Install it locally on your computer via `gem install mina`
+Production uses [Mina] to manage deployments. Mina is provided as a Ruby gem. Install it locally on your computer via either `bundle install`, or more minimally:
+
+```console
+$ grep 'mina' 'Gemfile.lock'
+    mina (0.3.8)
+$ gem install mina --version '0.3.8'
+```
 
 ### Deploy current master branch to production
 
-1. From your local computer's checkout of osem, run `mina deploy -v`
-1. ssh to `osem.seagl.org` and run `cd /srv/www/osem/current; RAILS_ENV=production bin/delayed_job start`
-1. `tail -f /var/log/apache2/error.log` for any errors post deploy
+1. From your local computer's checkout of OSEM, run:
+
+    ```bash
+    mina deploy --verbose
+    ```
+
+1. SSH to `osem.seagl.org` and run:
+
+    ```bash
+    cd '/srv/www/osem/current'
+    RAILS_ENV='production' ./bin/delayed_job start
+    ```
+
+1. Check for any errors:
+
+    ```bash
+    tail --follow '/var/log/apache2/error.log'
+    ```
 
 ## Server upgrade
 
@@ -42,3 +63,5 @@ Here's how to upgrade the underlying Ubuntu 16.04.4 LTS operating system of osem
 ## Firewall
 
 Show firewall with `sudo ufw status`. Add holes like `sudo ufw allow 80`. Close holes like `sudo ufw delete allow 80`.
+
+[mina]: https://github.com/mina-deploy/mina
