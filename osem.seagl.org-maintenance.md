@@ -32,14 +32,11 @@ $ gem install mina --version '0.3.8'
     mina deploy --verbose
     ```
 
-1. SSH to `osem.seagl.org` and run:
+1. SSH to `osem.seagl.org` and check for any errors:
 
     ```bash
-    cd '/srv/www/osem/current'
-    RAILS_ENV='production' ./bin/delayed_job start
+    tail --follow '/var/log/syslog'
     ```
-
-1. Check for any errors:
 
     ```bash
     tail --follow '/var/log/apache2/error.log'
