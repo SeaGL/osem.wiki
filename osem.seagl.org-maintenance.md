@@ -24,7 +24,7 @@ $ grep 'mina' 'Gemfile.lock'
 $ gem install mina --version '0.3.8'
 ```
 
-### Deploy current master branch to production
+### Deploy current branch to production
 
 1. From your local computer's checkout of OSEM, run:
 
