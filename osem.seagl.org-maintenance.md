@@ -1,64 +1,126 @@
-## OSEM upgrade
+## Development environment
 
-Here's how to upgrade [Open Source Event Manager](http://osem.io) on osem.seagl.org.
+<details><summary>Prerequisites</summary>
 
-1. Create a local test environment.
-    1. _FIXME: is there already a test env on osem.seagl.org?_
-1. Load the prod dataset into test.
-    1. `mysqldump` the prod db, load into test env
-1. Perform upgrades on test.
-    1. _FIXME: likely similar to prod_
-1. Backup prod database.
-    1. Run `/root/backup_mysql_to_gdrive.py`.
-    1. Note: prod _code_ should all be committed to source control. _FIXME: where/how are prod secrets backed up? What about other files on disk? Is the whole VM snapshotted?_
+  - [Docker Engine] and [Docker Compose]
 
-## Deploy to Production
+</details>
 
-### Set up deployment
+<details><summary>Initialization</summary>
 
-Production uses [Mina] to manage deployments. Mina is provided as a Ruby gem. Install it locally on your computer via either `bundle install`, or more minimally:
+```bash
+# Update base images
+docker-compose pull
 
-```console
-$ grep 'mina' 'Gemfile.lock'
-    mina (0.3.8)
-$ gem install mina --version '0.3.8'
+# Build the application image
+docker-compose build --build-arg "CONTAINER_USERID=$UID" osem
+
+# Initialize the database
+docker-compose run --rm osem bundle exec rake db:setup
 ```
 
-### Deploy current branch to production
+</details>
 
-1. From your local computer's checkout of OSEM, run:
+Run the test suite:
+
+```bash
+docker-compose run --rm osem bundle exec rspec
+```
+
+Start a development server:
+
+```bash
+docker-compose up
+```
+
+<details><summary>Cleanup</summary>
+
+```bash
+docker-compose down --rmi 'all' --volumes
+```
+
+</details>
+
+## Updates to OSEM
+
+Rebase `SeaGL:main` onto `openSUSE:master`.
+
+## Deployment
+
+<details><summary>Prerequisites</summary>
+
+  - Your SSH public key added to our [Dokku] instance:
 
     ```bash
-    mina deploy --verbose
+    dokku ssh-keys:add 'example_name' < 'example_key.pub'
     ```
 
-1. SSH to `osem.seagl.org` and check for any errors:
+  - A Git remote pointing to Dokku:
 
     ```bash
-    tail --follow '/var/log/syslog'
+    git remote add 'production' 'dokku@dokku.seagl.org:osem'
     ```
+
+  - For convenience, an alias to the remote Dokku CLI:
 
     ```bash
-    tail --follow '/var/log/apache2/error.log'
+    alias dokku='ssh -t dokku@dokku.seagl.org'
     ```
 
-## Server upgrade
+</details>
 
-Here's how to upgrade the underlying Ubuntu 16.04.4 LTS operating system of osem.seagl.org.
+<details><summary>Initialization</summary>
 
-1. `sudo sh -c (apt-get update && apt-get -y dist-upgrade && apt-get -y autoremove --purge && reboot)`
+```bash
+# Create the Dokku app
+dokku apps:create 'osem'
+dokku builder:set 'osem' selected 'herokuish'
+dokku domains:set 'osem' 'osem.seagl.org'
 
-## Security
+# Configure Rails
+dokku config:set 'osem' \
+  RAILS_SERVE_STATIC_FILES='true' \
+  SECRET_KEY_BASE="$(</dev/urandom tr -dc 'A-Za-z0-9' | head -c 64)"
 
-- [x] regular upgrades
-- [x] separate user accounts
-- [x] fail2ban
-- [x] software firewall
-- [ ] provision with ansible
-- [ ] Let's Encrypt
+# Configure the database connection
+dokku config:set 'osem' \
+  DATABASE_URL='mysql2://username:password@host:port/database' \
+  OSEM_DB_ADAPTER='mysql2'
 
-## Firewall
+# Configure outgoing mail
+dokku config:set 'osem' \
+  OSEM_EMAIL_ADDRESS='…' \
+  OSEM_SMTP_DOMAIN='…' \
+  OSEM_SMTP_ADDRESS='…' \
+  OSEM_SMTP_PORT='…' \
+  OSEM_SMTP_AUTHENTICATION='…' \
+  OSEM_SMTP_USERNAME='…' \
+  OSEM_SMTP_PASSWORD='…'
 
-Show firewall with `sudo ufw status`. Add holes like `sudo ufw allow 80`. Close holes like `sudo ufw delete allow 80`.
+# Configure OSEM
+dokku config:set 'osem' \
+  OSEM_NAME='SeaGL' \
+  OSEM_HOSTNAME='osem.seagl.org'
 
-[mina]: https://github.com/mina-deploy/mina
+# Initial deployment
+git push 'production' 'main'
+```
+
+</details>
+
+Deploy to production:
+
+```bash
+git push 'production' 'main'
+```
+
+Watch logs:
+
+```bash
+dokku logs --tail 'osem'
+```
+
+
+[Docker Compose]: https://docs.docker.com/compose/
+[Docker Engine]: https://docs.docker.com/engine/
+[Dokku]: https://dokku.com/
